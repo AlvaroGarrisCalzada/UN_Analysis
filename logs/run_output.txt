@@ -1,0 +1,91 @@
+=== TASK 1: DATA AUDIT ===
+Dataset loaded successfully.
+Shape: (947434, 20)
+Columns: ['undl_id', 'ms_code', 'ms_name', 'ms_vote', 'date', 'session', 'resolution', 'draft', 'committee_report', 'meeting', 'title', 'agenda_title', 'subjects', 'vote_note', 'total_yes', 'total_no', 'total_abstentions', 'total_non_voting', 'total_ms', 'undl_link']
+Dtypes:
+undl_id                int64
+ms_code                  str
+ms_name                  str
+ms_vote                  str
+date                     str
+session               object
+resolution               str
+draft                    str
+committee_report         str
+meeting                  str
+title                    str
+agenda_title             str
+subjects                 str
+vote_note                str
+total_yes            float64
+total_no             float64
+total_abstentions    float64
+total_non_voting     float64
+total_ms             float64
+undl_link                str
+dtype: object
+Row count: 947434
+Unique countries (ms_code): 202
+Unique resolutions (undl_id): 5694
+Missing values per column:
+undl_id                   0
+ms_code                   0
+ms_name                   0
+ms_vote                   0
+date                      0
+session                   0
+resolution                0
+draft                435975
+committee_report     189798
+meeting                   0
+title                     0
+agenda_title          12249
+subjects             234818
+vote_note            947075
+total_yes                 0
+total_no                  0
+total_abstentions         0
+total_non_voting          0
+total_ms                  0
+undl_link                 0
+dtype: int64
+Unit of observation: Each row is a (country, resolution) pair.
+Vote categories: <StringArray>
+['Y', 'X', 'A', 'N']
+Length: 4, dtype: str
+Country codes: ms_code appears to be ISO3.
+
+=== TASK 2: CLEANING ===
+Removed 0 duplicates.
+Encodings created. Ternary recommended for richer info.
+
+=== TASK 3: COUNTRY x VOTE MATRIX ===
+Matrix shape: (202, 5694)
+Matrices created.
+
+=== TASK 4: SIMILARITY METRICS ===
+Similarity matrices computed. Recommend Pearson for interpretability.
+
+=== TASK 5: CLUSTERING ===
+Silhouette score: 0.44351225853301895
+
+=== TASK 6: PRO-AMERICANISM ===
+Top pro-US: ['USA', 'ISR', 'GER', 'FSM', 'CAN', 'GBR', 'MHL', 'AUS', 'PLW', 'LUX', 'ITA', 'NLD', 'BEL', 'JPN', 'ISL', 'FRA', 'DNK', 'NOR', 'CZE', 'DEU']
+Top anti-US: ['PRK', 'CUB', 'SYR', 'VNM', 'ZWE', 'DZA', 'NAM', 'AGO', 'SUN', 'ERI', 'BLR', 'LBY', 'MOZ', 'YMD', 'LAO', 'DDR', 'IRQ', 'IRN', 'CSK', 'SDN']
+Top pro-CHN: ['CHN', 'PRK', 'ZWE', 'BRN', 'IRN', 'NAM', 'PAK', 'TKM', 'ERI', 'RUS', 'BGD', 'KGZ', 'CUB', 'SDN', 'VNM', 'SYR', 'COM', 'NER', 'OMN', 'BDI']
+Top pro-RUS: ['RUS', 'BLR', 'CSK', 'CHN', 'TJK', 'PRK', 'ARM', 'UZB', 'KGZ', 'ZWE', 'NIC', 'KAZ', 'PAK', 'MLI', 'VEN', 'SYR', 'ERI', 'BDI', 'CUB', 'IND']
+
+=== TASK 7: INFLUENCE ACTORS ===
+Top influencers: ['AFG', 'ALB', 'ARG', 'AUS', 'AUT', 'BDI', 'BEL', 'BEN', 'BFA', 'BGR', 'BLR', 'BOL', 'BRA', 'CAF', 'CAN', 'CHL', 'CHN', 'CIV', 'CMR', 'COD']
+Top predictive: ['TKM', 'EAT', 'ERI', 'KGZ', 'BRN', 'ARM', 'BGD', 'YUG', 'TJK', 'LKA', 'NAM', 'KAZ', 'SDN', 'GIN', 'NPL', 'SGP', 'THA', 'IDN', 'NER', 'OMN']
+Cluster anchors: {np.int32(7): 'BHR', np.int32(5): 'SVN', np.int32(6): 'SUN', np.int32(11): 'EAT', np.int32(12): 'EAZ', np.int32(1): 'FSM', np.int32(10): 'GER', np.int32(9): 'ISR', np.int32(3): 'KIR', np.int32(2): 'NRU', np.int32(8): 'SCG', np.int32(4): 'SSD'}
+Top bridges: ['AFG', 'ALB', 'ARG', 'AUS', 'AUT', 'BDI', 'BEL', 'BEN', 'BFA', 'BGR', 'BLR', 'BOL', 'BRA', 'CAF', 'CAN', 'CHL', 'CHN', 'CIV', 'CMR', 'COD']
+
+=== TASK 8: VALIDATION ===
+Silhouette for binary: 0.3028262554757659 vs ternary: 0.44351225853301895
+Issue PALESTINE QUESTION: matrix shape (200, 171)
+Issue ARMS RACE--OUTER SPACE: matrix shape (196, 34)
+Issue ECONOMIC ASSISTANCE|ECONOMIC ASSISTANCE--DEMOCRATIC REPUBLIC OF THE CONGO: matrix shape (191, 1)
+Issue TERRITORIES OCCUPIED BY ISRAEL--SETTLEMENT POLICY: matrix shape (195, 26)
+Issue INFORMATION--INTERNATIONAL SECURITY: matrix shape (194, 15)
+Analysis complete. Caveats: Abstentions may indicate ambiguity; missing data biases similarity.

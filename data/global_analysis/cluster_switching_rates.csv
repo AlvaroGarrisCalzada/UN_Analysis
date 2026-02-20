@@ -1,0 +1,8 @@
+transition,switch_rate,n_countries,n_switches
+Reagan -> Bush_Sr,0.9683544303797469,158,153
+Bush_Sr -> Clinton,0.29310344827586204,174,51
+Clinton -> Bush_Jr,0.9680851063829787,188,182
+Bush_Jr -> Obama,0.9322916666666666,192,179
+Obama -> Trump_I,0.6476683937823834,193,125
+Trump_I -> Biden,0.927461139896373,193,179
+Biden -> Trump_II,0.9738219895287958,191,186
